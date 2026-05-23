@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Super Bank — Save Smarter</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#1a6bfa;--blue-dark:#0f4fd8;--black:#07090f;--border:rgba(255,255,255,0.08);--muted:rgba(255,255,255,0.55);--dim:rgba(255,255,255,0.3)}
+html{scroll-behavior:smooth}
+body{font-family:'Geist',sans-serif;background:var(--black);color:#fff;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 5%;border-bottom:1px solid var(--border);gap:.75rem;position:sticky;top:0;z-index:99;background:rgba(7,9,15,0.95);backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:8px;font-size:.95rem;font-weight:600;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;color:#fff;text-decoration:none}
+.logo-dot{width:28px;height:28px;border-radius:7px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;color:#fff}
+.nav-links{display:flex;gap:1.5rem;flex:1;justify-content:center}
+.nav-links a{color:var(--muted);font-size:.82rem;font-weight:400;transition:color .18s;text-decoration:none;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-right{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+.nav-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);color:#fff;padding:.4rem 1rem;border-radius:7px;font-size:.8rem;font-weight:500;cursor:pointer;font-family:'Geist',sans-serif;transition:background .18s}
+.nav-btn:hover{background:rgba(255,255,255,.18)}
+.nav-waitlist{background:var(--blue);border:none;color:#fff;padding:.4rem 1.1rem;border-radius:7px;font-size:.8rem;font-weight:600;cursor:pointer;font-family:'Geist',sans-serif;transition:background .18s}
+.nav-waitlist:hover{background:var(--blue-dark)}
+.hamburger{display:none;background:none;border:none;color:#fff;cursor:pointer;padding:.25rem}
+.mobile-menu{display:none;flex-direction:column;gap:.5rem;padding:1rem 5%;border-bottom:1px solid var(--border);background:rgba(7,9,15,0.98)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:var(--muted);font-size:.9rem;padding:.5rem 0;border-bottom:1px solid var(--border);cursor:pointer;text-decoration:none}
+.mobile-menu a:hover{color:#fff}
+.mobile-menu .mm-btns{display:flex;gap:.5rem;padding-top:.5rem}
+
+/* HERO */
+.hero{padding:3.5rem 5% 3rem;text-align:center;border-bottom:1px solid var(--border)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(26,107,250,.12);border:1px solid rgba(26,107,250,.3);padding:.3rem .9rem;border-radius:999px;font-size:.75rem;color:#89b8ff;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.1rem}
+.pulse{width:5px;height:5px;border-radius:50%;background:#1a6bfa;animation:p 1.8s ease-in-out infinite;flex-shrink:0}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(2.4rem,6vw,4rem);font-weight:400;letter-spacing:-.03em;line-height:1.08;margin-bottom:.9rem;color:#fff}
+h1 em{font-style:italic;color:#6fa3ff}
+.sub{font-size:.95rem;color:var(--muted);max-width:440px;margin:0 auto 1.6rem;font-weight:300;line-height:1.75}
+.hero-btns{display:flex;align-items:center;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.25rem}
+.btn-p{background:var(--blue);color:#fff;padding:.65rem 1.5rem;border-radius:8px;font-size:.85rem;font-weight:500;cursor:pointer;border:none;font-family:'Geist',sans-serif;transition:background .18s,transform .12s}
+.btn-p:hover{background:var(--blue-dark);transform:translateY(-1px)}
+.btn-s{background:rgba(255,255,255,0.06);color:#fff;padding:.65rem 1.5rem;border-radius:8px;font-size:.85rem;font-weight:400;cursor:pointer;border:1px solid rgba(255,255,255,0.15);font-family:'Geist',sans-serif;transition:border-color .18s,transform .12s,background .18s}
+.btn-s:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.1);transform:translateY(-1px)}
+.download-divider{display:flex;align-items:center;gap:.75rem;max-width:320px;margin:0 auto .9rem}
+.divider-line{flex:1;height:1px;background:var(--border)}
+.divider-text{font-size:.68rem;color:var(--dim);white-space:nowrap;letter-spacing:.05em;text-transform:uppercase}
+.download-btns{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap}
+.dl-btn{display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#fff;padding:.55rem 1.1rem;border-radius:9px;font-family:'Geist',sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .12s;text-align:left}
+.dl-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);transform:translateY(-1px)}
+.dl-icon{flex-shrink:0;display:flex;align-items:center;justify-content:center;opacity:.9}
+.dl-text{display:flex;flex-direction:column}
+.dl-sub{font-size:.62rem;color:var(--muted);font-weight:400;line-height:1;margin-bottom:2px}
+.dl-name{font-size:.8rem;font-weight:600;line-height:1}
+
+/* TRUST */
+.trust{display:flex;align-items:center;justify-content:center;gap:2rem;padding:.9rem 5%;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:.4rem;font-size:.76rem;color:var(--muted)}
+.t-dot{width:4px;height:4px;border-radius:50%;background:var(--blue);flex-shrink:0}
+
+/* SECTIONS */
+.section-wrap{padding:3rem 5%;border-bottom:1px solid var(--border)}
+.section-header{text-align:center;margin-bottom:2rem}
+.section-label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#6fa3ff;font-weight:500;margin-bottom:.5rem}
+.section-header h2{font-family:'Instrument Serif',Georgia,serif;font-size:2.1rem;font-weight:400;letter-spacing:-.025em;margin-bottom:.5rem;color:#fff}
+.section-header p{font-size:.88rem;color:var(--muted);max-width:420px;margin:0 auto;font-weight:300;line-height:1.75}
+
+/* FEATURES */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.val{padding:1.6rem;background:#0d1117;transition:background .18s}
+.val:hover{background:rgba(255,255,255,.03)}
+.val-icon{width:34px;height:34px;border-radius:8px;background:rgba(26,107,250,.1);border:1px solid rgba(26,107,250,.2);display:flex;align-items:center;justify-content:center;font-size:.95rem;margin-bottom:1rem}
+.val h3{font-size:.88rem;font-weight:600;margin-bottom:.45rem;letter-spacing:-.01em;color:#fff}
+.val p{font-size:.79rem;color:var(--muted);line-height:1.7;font-weight:300}
+
+/* HOW */
+.how-steps{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.step{display:flex;align-items:flex-start;gap:1.25rem;padding:1.35rem 1.5rem;border-bottom:1px solid var(--border);background:#0d1117;transition:background .18s}
+.step:last-child{border-bottom:none}
+.step:hover{background:rgba(255,255,255,.02)}
+.step-num{width:32px;height:32px;border-radius:50%;background:rgba(26,107,250,.12);border:1px solid rgba(26,107,250,.25);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600;color:#89b8ff;flex-shrink:0;margin-top:2px}
+.step h3{font-size:.9rem;font-weight:600;margin-bottom:.3rem;color:#fff}
+.step p{font-size:.8rem;color:var(--muted);line-height:1.7;font-weight:300}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.stat{padding:1.35rem 1.5rem;text-align:center;border-right:1px solid var(--border);background:#0d1117}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Instrument Serif',Georgia,serif;font-size:2rem;font-weight:400;color:#6fa3ff;letter-spacing:-.02em}
+.stat-l{font-size:.72rem;color:var(--muted);margin-top:.15rem;font-weight:300}
+
+/* AI CHAT */
+.chat-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.chat-left h2{font-family:'Instrument Serif',Georgia,serif;font-size:1.65rem;font-weight:400;letter-spacing:-.02em;margin-bottom:.75rem;line-height:1.2;color:#fff}
+.chat-left p{font-size:.84rem;color:var(--muted);line-height:1.75;font-weight:300;margin-bottom:1rem}
+.feature-list{display:flex;flex-direction:column;gap:.55rem}
+.feat{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--muted)}
+.feat-check{width:17px;height:17px;border-radius:50%;background:rgba(26,107,250,.12);border:1px solid rgba(26,107,250,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.58rem;color:#89b8ff}
+.chat-preview{background:#0d1117;border:1px solid var(--border);border-radius:14px;overflow:hidden;pointer-events:none;user-select:none}
+.cp-header{padding:.75rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.02)}
+.cp-av{width:28px;height:28px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;color:#fff;flex-shrink:0}
+.cp-name{font-size:.78rem;font-weight:600;color:#fff}
+.cp-status{font-size:.65rem;color:#22c55e}
+.cp-msgs{padding:.85rem;display:flex;flex-direction:column;gap:.65rem}
+.cm{display:flex;gap:.45rem;align-items:flex-end}
+.cm.u{flex-direction:row-reverse}
+.cm-av{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.55rem;color:#ccc;flex-shrink:0}
+.cm.u .cm-av{background:rgba(26,107,250,.25);color:#89b8ff}
+.cbubble{border-radius:10px;padding:.55rem .8rem;font-size:.75rem;line-height:1.6;max-width:85%}
+.cm .cbubble{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:#e0e0e0}
+.cm.u .cbubble{background:rgba(26,107,250,.2);border:1px solid rgba(26,107,250,.3);color:#fff}
+.cp-footer{padding:.6rem .85rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.01)}
+.cp-fake-input{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:.4rem .7rem;font-size:.72rem;color:var(--muted)}
+.cp-fake-btn{background:var(--blue);color:#fff;padding:.4rem .75rem;border-radius:6px;font-size:.72rem;opacity:.7}
+.preview-label{text-align:center;font-size:.68rem;color:var(--dim);margin-top:.5rem;letter-spacing:.04em}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.plan{padding:1.75rem 1.5rem;background:#0d1117}
+.plan.featured{background:rgba(26,107,250,.08)}
+.plan-badge{display:inline-block;background:rgba(26,107,250,.2);border:1px solid rgba(26,107,250,.35);color:#89b8ff;font-size:.65rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;margin-bottom:.75rem;letter-spacing:.04em;text-transform:uppercase}
+.plan h3{font-size:.9rem;font-weight:600;margin-bottom:.3rem;color:#fff}
+.plan-price{font-family:'Instrument Serif',Georgia,serif;font-size:2.2rem;font-weight:400;color:#fff;letter-spacing:-.03em;margin:.5rem 0 .25rem}
+.plan-price span{font-size:.8rem;font-family:'Geist',sans-serif;font-weight:300;color:var(--muted)}
+.plan-desc{font-size:.77rem;color:var(--muted);margin-bottom:1.25rem;line-height:1.65;font-weight:300}
+.plan-features{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.25rem}
+.pf{display:flex;align-items:center;gap:.45rem;font-size:.77rem;color:var(--muted)}
+.pf-dot{width:4px;height:4px;border-radius:50%;background:#6fa3ff;flex-shrink:0}
+.plan-btn{width:100%;padding:.62rem;border-radius:7px;font-size:.82rem;font-weight:500;cursor:pointer;font-family:'Geist',sans-serif;transition:all .18s}
+.plan-btn.outline{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#fff}
+.plan-btn.outline:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+.plan-btn.solid{background:var(--blue);border:none;color:#fff}
+.plan-btn.solid:hover{background:var(--blue-dark)}
+
+/* CTA */
+.cta-section{background:#1a6bfa;padding:3rem 5%;text-align:center}
+.cta-section h2{font-family:'Instrument Serif',Georgia,serif;font-size:2rem;font-weight:400;letter-spacing:-.02em;margin-bottom:.6rem;line-height:1.15;color:#fff}
+.cta-section p{font-size:.88rem;color:rgba(255,255,255,.8);max-width:360px;margin:0 auto 1.5rem;font-weight:300;line-height:1.75}
+.email-form{display:flex;gap:.5rem;max-width:400px;margin:0 auto .6rem;flex-wrap:wrap;justify-content:center}
+.email-in{flex:1;min-width:190px;padding:.68rem 1rem;border-radius:7px;border:none;outline:none;font-size:.85rem;font-family:'Geist',sans-serif;background:rgba(255,255,255,.2);color:#fff}
+.email-in::placeholder{color:rgba(255,255,255,.6)}
+.email-in:focus{background:rgba(255,255,255,.28)}
+.btn-w{background:#fff;color:#0f4fd8;padding:.68rem 1.3rem;border-radius:7px;font-size:.85rem;font-weight:700;cursor:pointer;border:none;font-family:'Geist',sans-serif;transition:opacity .18s}
+.btn-w:hover{opacity:.92}
+.form-note{font-size:.68rem;color:rgba(255,255,255,.55);margin-top:.4rem}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:1.5rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;background:var(--black)}
+.f-brand{font-size:.88rem;font-weight:600;color:#fff}
+.f-links{display:flex;gap:1.5rem;flex-wrap:wrap}
+.f-links a{font-size:.78rem;color:var(--muted);text-decoration:none;transition:color .18s;cursor:pointer}
+.f-links a:hover{color:#fff}
+.f-copy{font-size:.72rem;color:var(--dim)}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:200;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:#0d1117;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:2rem;width:100%;max-width:420px;position:relative;animation:slideUp .22s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.modal h3{font-family:'Instrument Serif',Georgia,serif;font-size:1.6rem;font-weight:400;margin-bottom:.4rem;color:#fff}
+.modal-sub{font-size:.82rem;color:var(--muted);margin-bottom:1.4rem;line-height:1.7;font-weight:300}
+.modal-input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:.7rem 1rem;font-size:.88rem;color:#fff;font-family:'Geist',sans-serif;outline:none;margin-bottom:.7rem;transition:border-color .18s}
+.modal-input:focus{border-color:rgba(26,107,250,.6)}
+.modal-input::placeholder{color:var(--muted)}
+.modal-submit{width:100%;background:var(--blue);border:none;color:#fff;padding:.75rem;border-radius:8px;font-size:.88rem;font-weight:600;cursor:pointer;font-family:'Geist',sans-serif;transition:background .18s;margin-top:.2rem}
+.modal-submit:hover{background:var(--blue-dark)}
+.modal-close{position:absolute;top:.9rem;right:1rem;background:rgba(255,255,255,.06);border:1px solid var(--border);color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:background .18s}
+.modal-close:hover{background:rgba(255,255,255,.12)}
+.modal-success{display:none;text-align:center;padding:.5rem 0}
+.modal-success .check-circle{width:52px;height:52px;border-radius:50%;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.4rem}
+.modal-success h4{font-family:'Instrument Serif',Georgia,serif;font-size:1.4rem;font-weight:400;margin-bottom:.4rem;color:#fff}
+.modal-success p{font-size:.82rem;color:var(--muted);font-weight:300;line-height:1.7}
+.modal-success .done-btn{margin-top:1.25rem;width:100%;background:rgba(255,255,255,.07);border:1px solid var(--border);color:#fff;padding:.65rem;border-radius:8px;font-size:.85rem;cursor:pointer;font-family:'Geist',sans-serif;transition:background .18s}
+.modal-success .done-btn:hover{background:rgba(255,255,255,.12)}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.75rem;left:50%;transform:translateX(-50%) translateY(80px);background:#1a1f2e;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:.75rem 1.4rem;font-size:.82rem;color:#fff;z-index:300;opacity:0;transition:all .3s ease;pointer-events:none;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.success{border-color:rgba(34,197,94,.35);background:#0a1a0f;color:#86efac}
+.toast.error{border-color:rgba(239,68,68,.35);background:#1a0a0a;color:#fca5a5}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:block}
+  .values{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .chat-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .plan{border-bottom:1px solid var(--border)}
+  .plan:last-child{border-bottom:none}
+}
+@media(max-width:480px){
+  .values{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  h1{font-size:2.2rem}
+}
+
+section[id]{scroll-margin-top:68px}
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<!-- WAITLIST MODAL -->
+<div id="waitlist-modal" class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('waitlist-modal')">✕</button>
+    <div id="modal-form">
+      <h3>Join the Waitlist</h3>
+      <p class="modal-sub">Be among the first to get Super Bank. We'll notify you the moment it launches.</p>
+      <input class="modal-input" id="wl-name" type="text" placeholder="Your full name" />
+      <input class="modal-input" id="wl-email" type="email" placeholder="your@email.com" />
+      <select class="modal-input" id="wl-platform" style="background:#0d1117;cursor:pointer;appearance:none;-webkit-appearance:none">
+        <option value="" disabled selected>How do you want to use Super Bank?</option>
+        <option>iOS</option><option>Mac</option><option>Windows</option><option>Web browser</option>
+      </select>
+      <button class="modal-submit" onclick="submitWaitlist()">Reserve my spot →</button>
+    </div>
+    <div id="modal-success" class="modal-success">
+      <div class="check-circle">🎉</div>
+      <h4>You're on the list!</h4>
+      <p>We'll reach out the moment Super Bank launches. Thanks for believing in us early.</p>
+      <button class="done-btn" onclick="closeModal('waitlist-modal')">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- DOWNLOAD MODAL -->
+<div id="download-modal" class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('download-modal')">✕</button>
+    <div id="dl-content">
+      <h3 id="dl-title">Download for iOS</h3>
+      <p class="modal-sub" id="dl-sub">Super Bank is currently in development. Join the waitlist and we'll notify you the moment the app is ready to download.</p>
+      <input class="modal-input" id="dl-email" type="email" placeholder="your@email.com" />
+      <button class="modal-submit" id="dl-submit" onclick="submitDownload()">Notify me when it's ready →</button>
+    </div>
+    <div id="dl-success" class="modal-success" style="display:none">
+      <div class="check-circle">✅</div>
+      <h4>You're first in line!</h4>
+      <p id="dl-success-msg">We'll send the download link straight to your inbox the moment it launches.</p>
+      <button class="done-btn" onclick="closeModal('download-modal')">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#hero">
+    <div class="logo-dot">SB</div>Super Bank
+  </a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#ai">AI Advisor</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Get started →</button>
+    <button class="nav-waitlist" onclick="openWaitlist()">Add to Waitlist</button>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</nav>
+<div id="mobile-menu" class="mobile-menu">
+  <a href="#features" onclick="closeMobileMenu()">Features</a>
+  <a href="#how" onclick="closeMobileMenu()">How it works</a>
+  <a href="#ai" onclick="closeMobileMenu()">AI Advisor</a>
+  <a href="#pricing" onclick="closeMobileMenu()">Pricing</a>
+  <div class="mm-btns">
+    <button class="btn-s" style="flex:1" onclick="closeMobileMenu();document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Get started</button>
+    <button class="btn-p" style="flex:1" onclick="closeMobileMenu();openWaitlist()">Join Waitlist</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero" class="hero">
+  <div class="badge"><span class="pulse"></span>AI-powered money for students</div>
+  <h1>Your money, <em>finally<br>under control.</em></h1>
+  <p class="sub">Super Bank helps ages 13–30 save smarter, spend wisely, and get AI financial guidance — no experience needed.</p>
+  <div class="hero-btns">
+    <button class="btn-p" onclick="openWaitlist()">Open your account →</button>
+    <button class="btn-s" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">See how it works</button>
+  </div>
+  <div class="download-divider">
+    <div class="divider-line"></div>
+    <div class="divider-text">Download the app</div>
+    <div class="divider-line"></div>
+  </div>
+  <div class="download-btns">
+    <button class="dl-btn" onclick="openDownload('iOS')">
+      <div class="dl-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg></div>
+      <div class="dl-text"><div class="dl-sub">Download on</div><div class="dl-name">iOS</div></div>
+    </button>
+    <button class="dl-btn" onclick="openDownload('Mac')">
+      <div class="dl-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg></div>
+      <div class="dl-text"><div class="dl-sub">Download on</div><div class="dl-name">Mac</div></div>
+    </button>
+    <button class="dl-btn" onclick="openDownload('Windows')">
+      <div class="dl-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12V6.75l6-1.32v6.57H3zm17-9v8.75h-7V3.86L20 3zM3 13h6v6.57l-6-1.32V13zm17 .25V22l-7-1.14V13.25h7z"/></svg></div>
+      <div class="dl-text"><div class="dl-sub">Download on</div><div class="dl-name">Windows</div></div>
+    </button>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="trust-item"><span class="t-dot"></span>Bank-grade encryption</div>
+  <div class="trust-item"><span class="t-dot"></span>Setup in 2 minutes</div>
+  <div class="trust-item"><span class="t-dot"></span>Claude AI inside</div>
+  <div class="trust-item"><span class="t-dot"></span>Works worldwide</div>
+</div>
+
+<!-- FEATURES -->
+<section id="features" class="section-wrap">
+  <div class="section-header">
+    <div class="section-label">Features</div>
+    <h2>Built for how students actually live</h2>
+    <p>No jargon. No confusing fees. Smart tools that help you grow money from day one.</p>
+  </div>
+  <div class="values">
+    <div class="val"><div class="val-icon">🎯</div><h3>Smart saving goals</h3><p>Set goals for anything. We break it into daily micro-saves that don't hurt and track progress automatically.</p></div>
+    <div class="val"><div class="val-icon">🤖</div><h3>AI financial advisor</h3><p>Ask anything about your money. Claude AI gives personalized, judgment-free advice 24/7. Just ask.</p></div>
+    <div class="val"><div class="val-icon">📊</div><h3>Spending intelligence</h3><p>See where every dollar goes. Get nudges before you overspend — know your habits, change them fast.</p></div>
+    <div class="val"><div class="val-icon">🔔</div><h3>Smart alerts</h3><p>Real-time nudges when you're about to overspend. Gentle reminders that keep you on track without guilt.</p></div>
+    <div class="val"><div class="val-icon">💳</div><h3>Virtual card</h3><p>A digital card tied to your budget. Automatically declines purchases that would break your savings goals.</p></div>
+    <div class="val"><div class="val-icon">📈</div><h3>Progress insights</h3><p>Weekly reports showing exactly how you improved. Celebrate wins. Learn from slips. Keep going.</p></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="section-wrap">
+  <div class="section-header">
+    <div class="section-label">How it works</div>
+    <h2>Up and running in minutes</h2>
+    <p>No paperwork, no branch visits, no confusing forms. Just four simple steps.</p>
+  </div>
+  <div class="how-steps">
+    <div class="step"><div class="step-num">1</div><div><h3>Create your free account</h3><p>Sign up in under 2 minutes with just your email. No credit card, no ID scan, no waiting period. Works from age 13 with parental approval.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div><h3>Tell us your goals</h3><p>Share what you're saving for — a laptop, a trip, an emergency fund. Our AI builds a personalized plan around your income and spending habits.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div><h3>Let the AI do the heavy lifting</h3><p>Super Bank automatically tracks spending, flags risky habits, and adjusts your plan in real time. Ask questions anytime — your advisor never sleeps.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div><h3>Hit your goals, level up</h3><p>Celebrate milestones, unlock new features as you grow, and build the financial confidence that carries you into adulthood.</p></div></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="section-wrap">
+  <div class="stats">
+    <div class="stat"><div class="stat-n">47k+</div><div class="stat-l">Students saving</div></div>
+    <div class="stat"><div class="stat-n">$2.4M</div><div class="stat-l">Saved this month</div></div>
+    <div class="stat"><div class="stat-n">92%</div><div class="stat-l">Hit their goals</div></div>
+    <div class="stat"><div class="stat-n">2 min</div><div class="stat-l">To get started</div></div>
+  </div>
+</div>
+
+<!-- AI ADVISOR -->
+<section id="ai" class="section-wrap">
+  <div class="section-header" style="margin-bottom:1.75rem">
+    <div class="section-label">AI Advisor</div>
+    <h2>A financial advisor in your pocket. Free.</h2>
+    <p>Powered by Claude AI — learns your habits and gives real, personalized suggestions.</p>
+  </div>
+  <div class="chat-grid">
+    <div class="chat-left">
+      <div class="feature-list">
+        <div class="feat"><span class="feat-check">✓</span>Personalized saving strategies</div>
+        <div class="feat"><span class="feat-check">✓</span>Spending alerts before you overspend</div>
+        <div class="feat"><span class="feat-check">✓</span>No judgment, just honest guidance</div>
+        <div class="feat"><span class="feat-check">✓</span>Available 24/7, even at 2am</div>
+      </div>
+      <div style="margin-top:1.25rem">
+        <button class="btn-p" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})" style="font-size:.82rem;padding:.58rem 1.25rem">Try it free →</button>
+      </div>
+    </div>
+    <div>
+      <div class="chat-preview">
+        <div class="cp-header">
+          <div class="cp-av">SB</div>
+          <div><div class="cp-name">Super AI Advisor</div><div class="cp-status">● Online now</div></div>
+        </div>
+        <div class="cp-msgs">
+          <div class="cm u"><div class="cm-av">Me</div><div class="cbubble">I keep running out of money before month end. Help?</div></div>
+          <div class="cm"><div class="cm-av">AI</div><div class="cbubble">Your subscriptions are $67/month. Cut 2 unused ones and redirect to savings — that's $804 extra this year.</div></div>
+          <div class="cm u"><div class="cm-av">Me</div><div class="cbubble">Should I skip buying AirPods this week?</div></div>
+          <div class="cm"><div class="cm-av">AI</div><div class="cbubble">Wait 18 days. At your save rate you'll hit the goal without touching rent. I'll remind you then. 🎧</div></div>
+        </div>
+        <div class="cp-footer">
+          <div class="cp-fake-input">Ask the AI advisor anything…</div>
+          <div class="cp-fake-btn">Send</div>
+        </div>
+      </div>
+      <div class="preview-label">Preview · Unlock when you sign up</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section-wrap">
+  <div class="section-header">
+    <div class="section-label">Pricing</div>
+    <h2>Free to start. Forever.</h2>
+    <p>Upgrade when you're ready. No pressure, no hidden fees.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="plan">
+      <h3>Starter</h3>
+      <div class="plan-price">$0<span>/mo</span></div>
+      <div class="plan-desc">Everything you need to start smarter money habits.</div>
+      <div class="plan-features">
+        <div class="pf"><span class="pf-dot"></span>1 savings goal</div>
+        <div class="pf"><span class="pf-dot"></span>Basic spending tracker</div>
+        <div class="pf"><span class="pf-dot"></span>5 AI questions/month</div>
+        <div class="pf"><span class="pf-dot"></span>Weekly summary</div>
+      </div>
+      <button class="plan-btn outline" onclick="openWaitlist()">Get started free</button>
+    </div>
+    <div class="plan featured">
+      <div class="plan-badge">Most popular</div>
+      <h3>Student</h3>
+      <div class="plan-price">$4<span>/mo</span></div>
+      <div class="plan-desc">Unlimited AI guidance and all the tools to hit goals faster.</div>
+      <div class="plan-features">
+        <div class="pf"><span class="pf-dot"></span>Unlimited savings goals</div>
+        <div class="pf"><span class="pf-dot"></span>Full spending intelligence</div>
+        <div class="pf"><span class="pf-dot"></span>Unlimited AI advisor</div>
+        <div class="pf"><span class="pf-dot"></span>Virtual debit card</div>
+        <div class="pf"><span class="pf-dot"></span>Smart alerts</div>
+      </div>
+      <button class="plan-btn solid" onclick="openWaitlist()">Start free trial →</button>
+    </div>
+    <div class="plan">
+      <h3>Family</h3>
+      <div class="plan-price">$9<span>/mo</span></div>
+      <div class="plan-desc">For parents who want to teach kids real money skills together.</div>
+      <div class="plan-features">
+        <div class="pf"><span class="pf-dot"></span>Up to 4 accounts</div>
+        <div class="pf"><span class="pf-dot"></span>Parent dashboard</div>
+        <div class="pf"><span class="pf-dot"></span>Allowance automation</div>
+        <div class="pf"><span class="pf-dot"></span>Everything in Student</div>
+      </div>
+      <button class="plan-btn outline" onclick="openWaitlist()">Get Family plan</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="cta-section">
+  <h2>Start saving today.<br>It takes 2 minutes.</h2>
+  <p>Join 47,000+ students who finally have their money under control. Free forever for the essentials.</p>
+  <div class="email-form">
+    <input class="email-in" id="cta-email" type="email" placeholder="your@email.com" />
+    <button class="btn-w" onclick="submitCTA()">Create account</button>
+  </div>
+  <p class="form-note">No credit card required · Free to start · Cancel anytime</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand">Super Bank</div>
+  <div class="f-links">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#ai">AI Advisor</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#" onclick="showToast('Blog coming soon!','')">Blog</a>
+    <a href="#" onclick="showToast('Privacy policy coming soon.','')">Privacy</a>
+    <a href="#" onclick="showToast('Terms of service coming soon.','')">Terms</a>
+  </div>
+  <div class="f-copy">© 2026 Super Bank Inc.</div>
+</footer>
+
+<script>
+// MOBILE MENU
+function toggleMenu(){
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+function closeMobileMenu(){
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+// MODALS
+function openWaitlist(){
+  document.getElementById('modal-form').style.display='block';
+  document.getElementById('modal-success').style.display='none';
+  document.getElementById('waitlist-modal').classList.add('open');
+}
+function openDownload(platform){
+  document.getElementById('dl-title').textContent = 'Download for ' + platform;
+  document.getElementById('dl-sub').textContent = 'Super Bank for ' + platform + ' is in development. Drop your email and we\'ll send the download link the moment it\'s ready.';
+  document.getElementById('dl-content').style.display='block';
+  document.getElementById('dl-success').style.display='none';
+  document.getElementById('dl-email').value='';
+  document.getElementById('download-modal').classList.add('open');
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(function(el){
+  el.addEventListener('click', function(e){
+    if(e.target === el) el.classList.remove('open');
+  });
+});
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape') document.querySelectorAll('.modal-overlay.open').forEach(function(m){m.classList.remove('open')});
+});
+
+// WAITLIST SUBMIT
+function submitWaitlist(){
+  var name = document.getElementById('wl-name').value.trim();
+  var email = document.getElementById('wl-email').value.trim();
+  if(!name){ showToast('Please enter your name.','error'); return; }
+  if(!email || !email.includes('@')){ showToast('Please enter a valid email.','error'); return; }
+  document.getElementById('modal-form').style.display='none';
+  document.getElementById('modal-success').style.display='block';
+}
+
+// DOWNLOAD SUBMIT
+function submitDownload(){
+  var email = document.getElementById('dl-email').value.trim();
+  if(!email || !email.includes('@')){ showToast('Please enter a valid email.','error'); return; }
+  var platform = document.getElementById('dl-title').textContent.replace('Download for ','');
+  document.getElementById('dl-success-msg').textContent = "We'll send the " + platform + " download link straight to your inbox the moment it's ready.";
+  document.getElementById('dl-content').style.display='none';
+  document.getElementById('dl-success').style.display='block';
+}
+
+// CTA SUBMIT
+function submitCTA(){
+  var email = document.getElementById('cta-email').value.trim();
+  if(!email || !email.includes('@')){ showToast("Please enter a valid email address.",'error'); return; }
+  document.getElementById('cta-email').value='';
+  showToast("You're on the list! We'll be in touch soon.",'success');
+}
+
+// TOAST
+function showToast(msg, type){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (type ? ' ' + type : '');
+  requestAnimationFrame(function(){ t.classList.add('show'); });
+  setTimeout(function(){ t.classList.remove('show'); }, 3400);
+}
+
+// ACTIVE NAV on scroll
+var sections = ['features','how','ai','pricing'];
+var observer = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      document.querySelectorAll('.nav-links a').forEach(function(a){
+        a.classList.toggle('active', a.getAttribute('href')==='#'+e.target.id);
+      });
+    }
+  });
+}, {threshold: 0.35});
+sections.forEach(function(id){
+  var el = document.getElementById(id);
+  if(el) observer.observe(el);
+});
+</script>
+</body>
+</html>
